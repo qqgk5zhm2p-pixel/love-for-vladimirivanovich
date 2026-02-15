@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Для Владимира Ивановича ❤️</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Arial', sans-serif;
+      background: linear-gradient(120deg, #ffd6e8, #fff1f6);
+      color: #444;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .container {
+      padding: 60px 20px;
+    }
+
+    h1 {
+      font-size: 28px;
+      margin-bottom: 20px;
+    }
+
+    p {
+      font-size: 18px;
+      line-height: 1.6;
+    }
+
+    button {
+      background: #ff6fa5;
+      color: white;
+      border: none;
+      padding: 15px 30px;
+      font-size: 18px;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: 0.3s;
+      margin: 10px;
+    }
+
+    button:hover {
+      background: #ff4f91;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .heart {
+      position: fixed;
+      bottom: -10px;
+      color: #ff6fa5;
+      font-size: 20px;
+      animation: float 6s linear infinite;
+    }
+
+    @keyframes float {
+      from {
+        transform: translateY(0);
+        opacity: 1;
+      }
+      to {
+        transform: translateY(-800px);
+        opacity: 0;
+      }
+    }
+
+    .timer {
+      font-weight: bold;
+      margin: 20px 0;
+      font-size: 20px;
+    }
+  </style>
+</head>
+<body>
+
+<audio id="bgMusic" loop>
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<div class="container" id="start">
+  <h1>Владимир Иванович 🫡</h1>
+  <p>
+    Если работа снова решила проверить твоё терпение,<br>
+    а сомнения шепчут глупости —
+    <br><br>
+    у меня есть решение.
+  </p>
+  <button onclick="openLove()">Разрешаю улыбнуться 😌</button>
+</div>
+
+<div class="container hidden" id="love">
+  <h1>Немного тепла 💌</h1>
+
+  <div class="timer" id="timer"></div>
+
+  <p>
+    Официально сообщаю:<br><br>
+
+    ✔️ Ты делаешь больше, чем видишь  
+    <br>
+    ✔️ Ты сильнее, чем думаешь  
+    <br>
+    ✔️ Даже когда сомневаешься — ты всё равно классный  
+    <br><br>
+
+    Работа пройдёт.<br>
+    Сомнения устанут.<br>
+    А ты останешься — умный, надёжный и очень любимый 🤍
+  </p>
+
+  <button onclick="hug()">Обнять 🤍</button>
+</div>
+
+<div class="container hidden" id="hug">
+  <h1>Иди сюда 🫶</h1>
+  <p>
+    Если бы я была рядом —  
+    я бы просто молча обняла тебя.<br><br>
+
+    Без советов.<br>
+    Без вопросов.<br>
+    Просто чтобы ты выдохнул.
+  </p>
+
+  <p style="margin-top:30px;">
+    Ты не один.<br>
+    И тебе не обязательно быть сильным всегда.
+  </p>
+</div>
+
+<script>
+  function openLove() {
+    document.getElementById('start').classList.add('hidden');
+    document.getElementById('love').classList.remove('hidden');
+    document.getElementById('bgMusic').play();
+    startTimer();
+    setInterval(createHeart, 300);
+  }
+
+  function hug() {
+    document.getElementById('love').classList.add('hidden');
+    document.getElementById('hug').classList.remove('hidden');
+  }
+
+  function startTimer() {
+    const startDate = new Date("2024-01-01");
+    setInterval(() => {
+      const now = new Date();
+      const diff = now - startDate;
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      document.getElementById('timer').innerText =
+        `Этот мир держится уже ${days} дней — и ты делаешь его лучше 💖`;
+    }, 1000);
+  }
+
+  function createHeart() {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = Math.random() * 20 + 15 + "px";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 6000);
+  }
+</script>
+
+</body>
+</html>
